@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <a routerLink="/" class="nav-brand">🔥 Angular MEAN App</a>
+  
+  <div class="nav-links" *ngIf="authService.isLoggedIn()">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+    <a routerLink="/products" routerLinkActive="active" class="nav-link">Products</a>
+    <a routerLink="/orders" routerLinkActive="active" class="nav-link">Orders</a>
+    <button (click)="logout()" class="btn btn-danger" style="padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.9rem;">Logout</button>
+  </div>
+  
+  <div class="nav-links" *ngIf="!authService.isLoggedIn()">
+    <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+    <a routerLink="/register" routerLinkActive="active" class="nav-link">Register</a>
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

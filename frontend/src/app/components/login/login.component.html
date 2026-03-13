@@ -1,0 +1,28 @@
+<div class="glass-card animate-fade" style="max-width: 400px; margin: 4rem auto;">
+  <h2 style="text-align: center;">Welcome Back</h2>
+  <p style="text-align: center; margin-bottom: 2rem;">Log in to access your dashboard</p>
+  
+  <div *ngIf="error" class="form-group" style="color: var(--danger); text-align: center;">
+    {{ error }}
+  </div>
+  
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" class="form-control" [(ngModel)]="username" name="username" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" class="form-control" [(ngModel)]="password" name="password" required>
+    </div>
+    
+    <button type="submit" class="btn btn-primary" style="width: 100%" [disabled]="loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+  
+  <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+    Don't have an account? <a routerLink="/register" style="color: var(--primary);">Register here</a>
+  </p>
+</div>

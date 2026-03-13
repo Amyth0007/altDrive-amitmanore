@@ -1,0 +1,42 @@
+<div class="glass-card animate-fade" style="max-width: 800px; margin: 0 auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Place New Order</h2>
+    <a routerLink="/orders" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Cancel</a>
+  </div>
+
+  <div *ngIf="loading" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+    Loading active products...
+  </div>
+
+  <div *ngIf="error" class="form-group" style="color: var(--danger); text-align: center;">
+    {{ error }}
+  </div>
+
+  <form *ngIf="!loading && products.length > 0" (ngSubmit)="onSubmit()">
+    <p style="margin-bottom: 1rem; color: var(--text-muted);">Select products to add to your order:</p>
+    
+    <div class="grid grid-cols-2" style="margin-bottom: 2rem;">
+      <div *ngFor="let product of products" class="glass-card" 
+           style="padding: 1rem; cursor: pointer; border-color: var(--glass-border);"
+           [style.border-color]="selectedProducts.has(product.id!) ? 'var(--primary)' : 'var(--glass-border)'"
+           (click)="toggleProduct(product)">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <strong>{{ product.name }}</strong>
+          <span style="color: var(--primary);">\${{ product.price }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
+      <div style="font-size: 1.2rem;">Total: <strong style="color: var(--primary);">\${{ totalAmount.toFixed(2) }}</strong></div>
+      <button type="submit" class="btn btn-primary" [disabled]="selectedProducts.size === 0 || submitting">
+        {{ submitting ? 'Processing...' : 'Place Order' }}
+      </button>
+    </div>
+  </form>
+  
+  <div *ngIf="!loading && products.length === 0" style="text-align: center;">
+    <p>No products available to order.</p>
+    <a routerLink="/products/new" class="btn btn-primary" style="margin-top: 1rem;">Create a Product</a>
+  </div>
+</div>
